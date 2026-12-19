@@ -1,6 +1,7 @@
 /* Variables because changing one thing over and over gets annoying :'3 */
 :root {
-    --padding: 10px;
+    --padding: 10px;         /* spacing between boxes, and inside them */
+    --outer-padding: 25px;   /* only the space around the edge of the container */
 }
 
 body {
@@ -43,9 +44,9 @@ footer {
     /* "color" will change the color of any text within this div
        unless it is overridden! */
     color: #4e342e; 
-    padding: var(--padding);
-    border: rgb(255, 144, 183) 2px dashed;
-    border-radius: 10px;
+    padding: var(--outer-padding);
+    border: rgb(255, 144, 183) 9px dotted;
+    border-radius: 10px; 
 }
 
 header {
