@@ -68,6 +68,16 @@ main {
     width: 100%;
 }
 
+main h1 {
+    color: rgb(231, 112, 154);
+    margin-bottom: 5px;
+}
+
+.icon {
+    height: 1em;             /* matches the text size, so it scales with the heading */
+    vertical-align: middle;  /* lines it up with the text */
+}
+
 .divider {
     width: 300px;   /* change this to whatever looks right */
     height: auto;   /* keeps the proportions */
