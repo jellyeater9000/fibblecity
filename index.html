@@ -60,10 +60,22 @@
 
             <div id="right">
                 <h2>other</h2>
-                <p>visitors:</p>
-                <p class="visitors">
-                    <img src="https://hits.sh/jellyeater9000.github.io/fibblecity.svg" alt="visitor count">
-                </p>
+                <p class="visitors">visitors: <span id="visit-count">...</span></p>
+                <script>
+                    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwzuw_i7uIdWZ0A3fPVvoixcV6zeeLVctPBCLUJgXcwHBq29YWx2GzoPErQhcW8gFVU/exec';
+                    const countEl = document.getElementById('visit-count');
+
+                    let seen = false;
+                    try { seen = localStorage.getItem('fibblecity-visited') === '1'; } catch (e) {}
+
+                    fetch(SHEET_URL + (seen ? '' : '?hit=1'))
+                        .then(r => r.json())
+                        .then(d => {
+                            countEl.textContent = String(d.count).padStart(5, '0');
+                            try { localStorage.setItem('fibblecity-visited', '1'); } catch (e) {}
+                        })
+                        .catch(() => { countEl.textContent = '?'; });
+                </script>
             </div>
 
         </div>
