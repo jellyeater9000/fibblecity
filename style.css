@@ -299,10 +299,40 @@ b {
    will be considered mobile! */
 @media only screen and (max-width: 600px) {
     #content {
-        grid-template-columns: 1fr;   /* one column, everything stacks */
+        grid-template-columns: 1fr;
     }
 
     :root {
         --outer-padding: 12px;
+        --swirl-height: 60px; 
+    }
+
+    header {
+        height: 110px;             /* shorter header, was 160px */
+        margin-top: 0px;          /* room above it for Kokomi to stick out into */
+    }
+
+    .header-title {
+        width: 90%;
+        height: auto;
+        z-index: 2;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 5px;
+    }
+
+    .header-character {
+        height: 130%;              /* taller than the header, so her head sticks out above it */
+        bottom: 0;
+        right: 5px;
+    }
+
+    main h1 {
+        font-size: 1em;
+    }
+
+    #left,
+    #left h2 {
+        text-align: center;
     }
 }
