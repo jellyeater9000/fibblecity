@@ -1,0 +1,108 @@
+/* Variables because changing one thing over and over gets annoying :'3 */
+:root {
+    --padding: 10px;
+}
+
+body {
+    /* If there is no image the background will be white */
+    background-color: white;
+
+    /* This is how you add BG images!! Put the file in the images folder,
+       then un-comment these two lines and change the file name: */
+    /* background-image: url('images/background.png'); */
+    /* background-size: 150px; */
+}
+
+#container,
+header,
+#left,
+#right,
+main,
+footer {
+    /* There are many kinds of borders!! Try replacing "solid"
+       with dotted, dashed, double, ridge, or inset!
+       (There's a few more, feel free to look it up!) */
+    border: black 2px solid;
+    padding: var(--padding);
+}
+
+#container {
+    max-width: 700px;
+
+    /* This right here centers the site! */
+    margin: 0 auto;
+
+    /* "color" will change the color of any text within this div
+       unless it is overridden! */
+    color: black;
+}
+
+header {
+    text-align: center;
+}
+
+#content {
+    display: flex;
+
+    /* "margin" adds some space around your divs, if you want it
+       somewhere specific use top, bottom, left, or right!! */
+    margin-top: var(--padding);
+    margin-bottom: var(--padding);
+}
+
+main {
+    width: 100%;
+}
+
+/* This here changes the color of text when bolded you can do this for
+   italics (<i></i>) too by replacing b with i!! */
+b {
+    color: gray;
+}
+
+#left,
+#right {
+    width: 200px;
+    text-align: center;
+}
+
+#left {
+    margin-right: var(--padding);
+}
+
+#right {
+    margin-left: var(--padding);
+}
+
+footer {
+    text-align: center;
+}
+
+/* Mobile support!!!!!! This will change the size and layout of your
+   site depending on the width you put here! Any screen under 600px
+   will be considered mobile! */
+@media only screen and (max-width: 600px) {
+    #content {
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+    #left,
+    #right {
+        width: 100%;
+
+        /* Border-box is a LIFE SAVER!!! Use this whenever your divs
+           are trying to break out (clipping or expanding too much) */
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    main {
+        box-sizing: border-box;
+
+        /* Adds some space on mobile mode >:D
+           (Shrink the page to see this) */
+        margin-top: var(--padding);
+        margin-bottom: var(--padding);
+    }
+}
