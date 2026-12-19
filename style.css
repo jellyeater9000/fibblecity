@@ -4,13 +4,11 @@
 }
 
 body {
-    /* If there is no image the background will be white */
-    background-color: white;
-
-    /* This is how you add BG images!! Put the file in the images folder,
-       then un-comment these two lines and change the file name: */
-    /* background-image: url('images/background.png'); */
-    /* background-size: 150px; */
+    background-color: pink; /* shows while the image loads, or if it's missing */
+    background-image: url('images/background.png');
+    background-size: cover;      /* stretches to fill the screen */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* stays still while you scroll */
 }
 
 #container,
