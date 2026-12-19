@@ -11,7 +11,6 @@ body {
     background-attachment: fixed; /* stays still while you scroll */
 }
 
-#container,
 header,
 #left,
 #right,
@@ -20,12 +19,14 @@ footer {
     /* There are many kinds of borders!! Try replacing "solid"
        with dotted, dashed, double, ridge, or inset!
        (There's a few more, feel free to look it up!) */
-    border: black 2px solid;
+    border: rgb(255, 144, 183) 2px solid;
     padding: var(--padding);
+    border-radius: 10px;
 }
 
 #container {
-    max-width: 700px;
+    max-width: 900px;
+    background-color: #FFF9F5;
 
     /* This right here centers the site! */
     margin: 0 auto;
@@ -33,10 +34,23 @@ footer {
     /* "color" will change the color of any text within this div
        unless it is overridden! */
     color: black;
+    padding: var(--padding);
+    border: rgb(255, 144, 183) 2px dashed;
+    border-radius: 10px;
 }
 
 header {
     text-align: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+header img {
+    width: 100%;
+    height: 300px;          /* how tall you want the header image */
+    object-fit: cover;      /* crops instead of squishing or growing */
+    object-position: center; /* which part stays visible */
+    display: block;         /* removes a small gap under images */
 }
 
 #content {
@@ -46,6 +60,7 @@ header {
        somewhere specific use top, bottom, left, or right!! */
     margin-top: var(--padding);
     margin-bottom: var(--padding);
+    text-align: center;
 }
 
 main {
