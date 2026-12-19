@@ -120,6 +120,23 @@ footer {
     text-align: center;
 }
 
+.stamp-scroll {
+    overflow: hidden;        /* hides the stamps that are off-screen */
+}
+
+.stamp-track {
+    display: flex;
+    width: max-content;      /* lets the row be as wide as all the stamps */
+}
+
+.stamp-track img {
+    height: 58px;
+    width: auto;
+    margin-right: 8px;       /* use margin, not gap, so the loop lines up exactly */
+    flex-shrink: 0;          /* stops stamps from getting squished */
+}
+
+
 /* Mobile support!!!!!! This will change the size and layout of your
    site depending on the width you put here! Any screen under 600px
    will be considered mobile! */
