@@ -4,6 +4,7 @@
 }
 
 body {
+    font-family: "Times New Roman", Times, serif;
     background-color: pink; /* shows while the image loads, or if it's missing */
     background-image: url('images/background.png');
     background-size: cover;      /* stretches to fill the screen */
@@ -65,6 +66,11 @@ header img {
 
 main {
     width: 100%;
+}
+
+.divider {
+    width: 300px;   /* change this to whatever looks right */
+    height: auto;   /* keeps the proportions */
 }
 
 /* This here changes the color of text when bolded you can do this for
