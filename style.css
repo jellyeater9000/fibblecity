@@ -335,4 +335,11 @@ b {
     #left h2 {
         text-align: center;
     }
+
+    body {
+        background-size: 100% auto;       /* as wide as the phone screen, height follows the picture */
+        background-repeat: repeat-y;      /* repeats down the page as you scroll */
+        background-attachment: scroll;    /* moves with the page, fixes the glitchy scrolling */
+        background-position: top center;
+    }
 }
