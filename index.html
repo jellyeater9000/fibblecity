@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
 <html>
 <head>
     <meta charset="UTF-8">
@@ -19,16 +23,31 @@
 <body>
     <div id="container">
         <header>
-            <img src="images/banner.jpg" alt="placeholder chiikawa picture">
+            <img class="header-title" src="images/fibblecity.gif" alt="Fibblecity">
+            <img class="header-character" src="images/kokomi.png" alt="">
         </header>
 
         <div id="content">
+           
             <div id="left">
-                <h4>Navigation!!</h4>
+                <h2>directory</h2>
 
-                <!-- No leading slash on these! A slash at the start breaks links on GitHub Pages -->
-                <a href="index.html">Home</a><br>
+                <div class="nav-list">
+                    <a class="nav-link" href="index.html">
+                        <img class="icon" src="images/icons/building16.gif" alt="">
+                        Home
+                    </a>
+                    <a class="nav-link" href="index.html">
+                        <img class="icon" src="images/icons/pink6.gif" alt="">
+                        Page 2
+                    </a>
+                    <a class="nav-link" href="index.html">
+                        <img class="icon" src="images/icons/pink6.gif" alt="">
+                        Page 3
+                    </a>
+                </div>
             </div>
+
             <main>
                 <div class="divider-strip"></div>
                 <h1>
@@ -36,15 +55,13 @@
                     你好 · 안녕 · こんにちは !
                     <img class="icon" src="images/icons/fishjellyshort.gif" alt="">
                 </h1>
-                <p>Welcome to Fibblecity...</p>
-                <p>It is under construction...</p>
-
-            
+                <img class="construction" src="images/construction.png" alt="Welcome to Fibblecity, under construction">
             </main>
 
             <div id="right">
-                <h4>Right Sidebar!!</h4>
+                <h2>Other⸝⸝</h2>
             </div>
+
         </div>
 
         <footer>
@@ -63,6 +80,23 @@
             </div>
         </footer>
     </div>
+
+    <script>
+        const stamps = document.querySelector('.stamp-scroll');
+
+        stamps.addEventListener('wheel', (e) => {
+            if (e.deltaY === 0) return;
+
+            // at either end, let the page scroll normally instead of getting stuck
+            const atStart = stamps.scrollLeft <= 0 && e.deltaY < 0;
+            const atEnd = stamps.scrollLeft + stamps.clientWidth >= stamps.scrollWidth - 1 && e.deltaY > 0;
+            if (atStart || atEnd) return;
+
+            e.preventDefault();             // stop the page from scrolling up/down
+            stamps.scrollLeft += e.deltaY;  // scroll the stamps sideways instead
+        }, { passive: false });
+    </script>
+
 </body>
 
 </html>

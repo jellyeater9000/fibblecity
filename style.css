@@ -1,10 +1,24 @@
-/* Variables because changing one thing over and over gets annoying :'3 */
 :root {
-    --padding: 10px;         /* spacing between boxes, and inside them */
-    --outer-padding: 25px;   /* only the space around the edge of the container */
+    --padding: 10px;
+    --outer-padding: 25px;
+    --sidebar-width: 160px;   /* change this one number to resize both sidebars */
+    --swirl-height: 100px;   /* the swirls and bow, much bigger */
+    --lace-width: 50px;      /* how far the lace sticks out each side */
+    --lace-height: 40px;      /* the one number: how tall the ribbon is */
+}
+
+* {
+    box-sizing: border-box;   /* makes padding and borders count inside widths */
 }
 
 body {
+    min-height: 100vh;          /* at least the full height of the screen */
+    margin: 0;                  /* removes the browser's default edge gap */
+     padding: calc(var(--swirl-height) / 2 + 10px) calc(var(--lace-width) + 10px);
+    display: flex;
+    align-items: center;        /* centers up and down */
+    justify-content: center;    /* centers left and right */
+
     font-family: "Times New Roman", Times, serif;
     background-color: pink; /* shows while the image loads, or if it's missing */
     background-image: url('images/background.png');
@@ -20,68 +34,196 @@ main {
     border: rgb(255, 144, 183) 2px solid;
     padding: var(--padding);
     border-radius: 10px;
+    min-width: 0;
+}
+
+#right {
+    background-color: #FFE4EC;
+    border-radius: 10px;
+    text-align: center;
+    padding: 0 var(--padding) 15px;
+}
+
+
+#left {
+    position: relative;       /* lets the ribbon sit on this box */
+    background-color: #FFE4EC;
+    border-radius: 10px;
+    text-align: left;
+    padding: 30px 15px 15px;   /* the first number is the gap above the title, change it freely */
+}
+
+#left::before {
+    content: "";
+    position: absolute;
+    top: -8px;                /* the bow hangs a little over the top edge */
+    left: 0;
+    width: 100%;
+    height: var(--lace-height);
+    background-image: url('images/dividers/bowlace.gif');
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: top center;
+    pointer-events: none;
+}
+
+#left h2 {
+    margin: 0 0 6px;                  /* no space above, a little below */
+    line-height: 1; 
+    font-family: "Lobster", sans-serif;
+    font-weight: normal;
+    font-size: 1.8em;
+    text-align: left;
+}
+#right h2 {
+    text-align: center; 
+    padding-bottom: 15px;                          /* space between title and line */
+    border-bottom: 2px dotted rgb(255, 144, 183); /* the divider */
 }
 
 #left,
 #right {
-    background-color: #FFE4EC;  
-    border-radius: 10px;
+    color: #7d5ba6;     /* a soft purple */
 }
 
 footer {
-    background-color: #e6f6f7;  
+    background-color: #e6f6f7;
     border-radius: 10px;
     padding: var(--padding);
+    text-align: center;
 }
 
 #container {
+    position: relative;
+    width: 100%;
     max-width: 900px;
-    background-color: #FFF9F5;
-
-    /* This right here centers the site! */
     margin: 0 auto;
+    background-color: #FFF9F5;
+    color: #4e342e;
+    border-radius: 10px;
+    /* top and bottom leave room for the half of the swirls that sits inside */
+    padding: calc(var(--swirl-height) / 2 + 10px) var(--outer-padding);
+}
 
-    /* "color" will change the color of any text within this div
-       unless it is overridden! */
-    color: #4e342e; 
-    padding: var(--outer-padding);
-    border: rgb(255, 144, 183) 9px dotted;
-    border-radius: 10px; 
+/* swirls and bow: straddle the top edge, half in and half out */
+#container::before {
+    content: "";
+    position: absolute;
+    left: -20px;                 /* sticks out past the corners a little */
+    right: -20px;
+    top: 0;
+    height: var(--swirl-height);
+    transform: translateY(-50%);
+    background: url('images/dividers/swirlsnbow.png') repeat-x center / auto 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* swirls and bow: straddle the bottom edge */
+#container::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    right: -20px;
+    bottom: 0;
+    height: var(--swirl-height);
+    transform: translateY(50%);
+    background: url('images/dividers/swirlsnbow.png') repeat-x center / auto 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* left lace: starts at the container's edge and goes outwards */
+#content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;                 /* its right edge sits on the container's left edge */
+    width: var(--lace-width);
+    background: url('images/dividers/lace.png') repeat-y top center / 100% auto;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* right lace: same, but flipped so it faces the other way */
+#content::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: var(--lace-width);
+    background: url('images/dividers/lace.png') repeat-y top center / 100% auto;
+    transform: scaleX(-1);       /* this flips it, no second image needed */
+    pointer-events: none;
+    z-index: 1;
 }
 
 header {
-    text-align: center;
-    padding: 0;
-    overflow: hidden;
-
-}
-
-header img {
-    width: 100%;
-    height: 300px;          /* how tall you want the header image */
-    object-fit: cover;      /* crops instead of squishing or growing */
-    object-position: center; /* which part stays visible */
-    display: block;         /* removes a small gap under images */
+    position: relative;          /* lets the images be placed inside the box */
+    height: 160px;               /* how tall the header is */
+    border: rgb(255, 144, 183) 2px solid;
     border-radius: 10px;
+
+    /* the gingham pattern: pink base with two see-through white stripe layers */
+    background-color: #ffb8d1;
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+    background-size: 24px 24px;
 }
+
+/* the soft white panel behind the title, like in your example */
+header::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.50),   /* left side: see-through */
+        rgba(255, 255, 255, 0.85)    /* right side: almost solid white */
+    );
+    border-radius: 6px;
+}
+
+.header-title {
+    position: absolute;
+    left: 30px;              /* distance from the left edge, bigger = further in */
+    bottom: 20px;            /* distance from the bottom edge, bigger = higher up */
+    height: 80px;            /* smaller: was 90px */
+    width: auto;
+}
+
+.header-character {
+    position: absolute;
+    right: 10px;
+    bottom: 0;                   /* her bottom edge sits on the header's bottom edge */
+    height: 140%;                /* as tall as the header; make it 110% to crop her a bit */
+    width: auto;
+    pointer-events: none; 
+}
+
 
 #content {
-    display: flex;
-
-    /* "margin" adds some space around your divs, if you want it
-       somewhere specific use top, bottom, left, or right!! */
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-width);
+    gap: var(--padding);          /* the space between the three boxes */
     margin-top: var(--padding);
     margin-bottom: var(--padding);
     text-align: center;
 }
 
-main {
-    width: 100%;
-}
-
 main h1 {
     color: rgb(255, 135, 177);
     margin-bottom: 5px;
+}
+
+.construction {
+    display: block;
+    margin: 15px auto;       /* centered, with a little space above and below */
+    max-width: 50%;         /* never wider than the box */
+    height: auto;
 }
 
 .icon {
@@ -103,26 +245,40 @@ b {
     color: gray;
 }
 
-#left,
-#right {
-    width: 200px;
-    text-align: center;
+/* Navigation links (the icon sits inside the link, before the text) */
+.nav-link {
+    display: block;          /* each link gets its own line, no <br> needed */
+    margin-bottom: 2px;      /* space between links */
+    font-size: 1em;
+    color: #e0558a;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-#left {
-    margin-right: var(--padding);
+.nav-link:visited {
+    color: #ff87b1;              /* otherwise visited links turn purple */
 }
 
-#right {
-    margin-left: var(--padding);
+.nav-link:hover {
+    color: #ffffff;             /* lighter pink when the mouse is over it */
+    text-decoration: underline;
 }
 
-footer {
-    text-align: center;
+.nav-link .icon {
+    height: 1em;              /* icon a touch bigger than the text */
+    margin-right: 2px;          /* small gap between icon and word */
 }
 
 .stamp-scroll {
-    overflow: hidden;        /* hides the stamps that are off-screen */
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    /* hide the scroll bar but keep it scrollable */
+    scrollbar-width: none;        /* Firefox */
+}
+
+.stamp-scroll::-webkit-scrollbar {
+    display: none;                /* Chrome, Edge, Safari */
 }
 
 .stamp-track {
@@ -133,7 +289,7 @@ footer {
 .stamp-track img {
     height: 58px;
     width: auto;
-    margin-right: 8px;       /* use margin, not gap, so the loop lines up exactly */
+    margin-right: 8px;
     flex-shrink: 0;          /* stops stamps from getting squished */
 }
 
@@ -143,26 +299,10 @@ footer {
    will be considered mobile! */
 @media only screen and (max-width: 600px) {
     #content {
-        flex-wrap: wrap;
-        flex-direction: column;
+        grid-template-columns: 1fr;   /* one column, everything stacks */
     }
 
-    #left,
-    #right {
-        width: 100%;
-
-        /* Border-box is a LIFE SAVER!!! Use this whenever your divs
-           are trying to break out (clipping or expanding too much) */
-        box-sizing: border-box;
-        margin: 0;
-    }
-
-    main {
-        box-sizing: border-box;
-
-        /* Adds some space on mobile mode >:D
-           (Shrink the page to see this) */
-        margin-top: var(--padding);
-        margin-bottom: var(--padding);
+    :root {
+        --outer-padding: 12px;
     }
 }
