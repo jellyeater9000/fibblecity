@@ -12,17 +12,25 @@ body {
     background-attachment: fixed; /* stays still while you scroll */
 }
 
-header,
-#left,
-#right,
-main,
-footer {
+main {
     /* There are many kinds of borders!! Try replacing "solid"
        with dotted, dashed, double, ridge, or inset!
        (There's a few more, feel free to look it up!) */
     border: rgb(255, 144, 183) 2px solid;
     padding: var(--padding);
     border-radius: 10px;
+}
+
+#left,
+#right {
+    background-color: #FFE4EC;  
+    border-radius: 10px;
+}
+
+footer {
+    background-color: #e6f6f7;  
+    border-radius: 10px;
+    padding: var(--padding);
 }
 
 #container {
@@ -34,7 +42,7 @@ footer {
 
     /* "color" will change the color of any text within this div
        unless it is overridden! */
-    color: black;
+    color: #4e342e; 
     padding: var(--padding);
     border: rgb(255, 144, 183) 2px dashed;
     border-radius: 10px;
@@ -44,6 +52,7 @@ header {
     text-align: center;
     padding: 0;
     overflow: hidden;
+
 }
 
 header img {
@@ -52,6 +61,7 @@ header img {
     object-fit: cover;      /* crops instead of squishing or growing */
     object-position: center; /* which part stays visible */
     display: block;         /* removes a small gap under images */
+    border-radius: 10px;
 }
 
 #content {
@@ -80,7 +90,7 @@ main h1 {
 
 .divider-strip {
     height: 20px;                    /* the size you want it to be */
-    background-image: url('images/notes3.gif');
+    background-image: url('images/dividers/notes3.gif');
     background-repeat: repeat-x;
     background-size: auto 100%;      /* scales the GIF to fill the strip's height */
     background-position: center;
