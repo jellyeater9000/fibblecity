@@ -77,7 +77,11 @@ main {
 }
 #right h2 {
     text-align: center; 
-    padding-bottom: 15px;                          /* space between title and line */
+    padding-bottom: 15px;               /* no space above, a little below */
+    line-height: 1; 
+    font-family: "Lobster", sans-serif;
+    font-weight: normal;
+    font-size: 1.8em;                 /* space between title and line */
     border-bottom: 2px dotted rgb(255, 144, 183); /* the divider */
 }
 
