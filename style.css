@@ -69,7 +69,7 @@ main {
 }
 
 main h1 {
-    color: rgb(231, 112, 154);
+    color: rgb(255, 135, 177);
     margin-bottom: 5px;
 }
 
@@ -78,9 +78,12 @@ main h1 {
     vertical-align: middle;  /* lines it up with the text */
 }
 
-.divider {
-    width: 300px;   /* change this to whatever looks right */
-    height: auto;   /* keeps the proportions */
+.divider-strip {
+    height: 20px;                    /* the size you want it to be */
+    background-image: url('images/notes3.gif');
+    background-repeat: repeat-x;
+    background-size: auto 100%;      /* scales the GIF to fill the strip's height */
+    background-position: center;
 }
 
 /* This here changes the color of text when bolded you can do this for
