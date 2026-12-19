@@ -60,8 +60,9 @@
 
             <div id="right">
                 <h2>other</h2>
+                <p>visitors:</p>
                 <p class="visitors">
-                    visitors: <span id="visit-count">...</span>
+                    <img src="https://hits.sh/jellyeater9000.github.io/fibblecity.svg" alt="visitor count">
                 </p>
             </div>
 
@@ -98,31 +99,6 @@
             e.preventDefault();             // stop the page from scrolling up/down
             stamps.scrollLeft += e.deltaY;  // scroll the stamps sideways instead
         }, { passive: false });
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
-    <script>
-        const countEl = document.getElementById('visit-count');
-
-        try {
-            // pick an unusual name, because anyone using the same name shares your counter
-            const counter = new Counter({ workspace: 'fibblecity-jellyeater9000' });
-
-            // only count each browser once, so refreshing doesn't pump the number
-            let seen = false;
-            try { seen = localStorage.getItem('fibblecity-visited') === '1'; } catch (e) {}
-
-            const request = seen ? counter.get('visits') : counter.up('visits');
-
-            request
-                .then(result => {
-                    countEl.textContent = String(result.value).padStart(5, '0');   // 00042 style
-                    try { localStorage.setItem('fibblecity-visited', '1'); } catch (e) {}
-                })
-                .catch(() => { countEl.textContent = '?'; });
-        } catch (e) {
-            countEl.textContent = '?';
-        }
     </script>
 
 </body>
