@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Fibblecity ♡⸝⸝゛</title>
+
+    <!-- fonts (moved up into the head where they belong) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
 
     <!-- Your site's icon (the little picture in the browser tab)!
          Put a small square png in the images folder, then un-comment this line: -->
@@ -28,7 +29,7 @@
         </header>
 
         <div id="content">
-           
+
             <div id="left">
                 <h2>directory</h2>
 
@@ -59,8 +60,7 @@
             </main>
 
             <div id="right">
-                <h2>other</h2>
-                <p class="visitors">visitors: <span id="visit-count">...</span></p>
+                <p class="visitors"><strong>visitors:</strong> <span id="visit-count">...</span></p>
                 <script>
                     const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwzuw_i7uIdWZ0A3fPVvoixcV6zeeLVctPBCLUJgXcwHBq29YWx2GzoPErQhcW8gFVU/exec';
                     const countEl = document.getElementById('visit-count');
@@ -71,10 +71,71 @@
                     fetch(SHEET_URL + (seen ? '' : '?hit=1'))
                         .then(r => r.json())
                         .then(d => {
-                            countEl.textContent = String(d.count).padStart(5, '0');
+                            countEl.textContent = d.count;
                             try { localStorage.setItem('fibblecity-visited', '1'); } catch (e) {}
                         })
                         .catch(() => { countEl.textContent = '?'; });
+                </script>
+
+                <!-- guestbook: messages on top, writing box underneath, all in one rounded frame -->
+                <div class="guestbook">
+                    <div id="comments"></div>
+
+                    <form id="comment-form" class="comment-box">
+                        <div class="name-row">
+                            <input name="name" placeholder="name" maxlength="30">
+                        </div>
+                        <div class="message-row">
+                            <textarea name="message" placeholder="msg" maxlength="300" required></textarea>
+                            <button type="submit" aria-label="send"></button>
+                        </div>
+                        <input name="website" style="display:none" tabindex="-1" autocomplete="off">
+                    </form>
+                </div>
+                <p id="comment-status"></p>
+
+                <script>
+                    const COMMENTS_URL = 'https://script.google.com/macros/s/AKfycbxNeq7bWN8aDgjGatq7A2hleROhF5oMTK79LhVAhsCaCTFSp1zoZBJ_TyCQDTceupPe2g/exec';
+
+                    function loadComments() {
+                        fetch(COMMENTS_URL)
+                            .then(r => r.json())
+                            .then(list => {
+                                const box = document.getElementById('comments');
+                                box.textContent = '';
+                                [...list].reverse().forEach(c => {   // oldest first, so the newest ends up at the bottom
+                                    const div = document.createElement('div');
+                                    div.className = 'comment';
+                                    const who = document.createElement('strong');
+                                    who.textContent = c.name;   // textContent keeps hostile text from running as code
+                                    const msg = document.createElement('p');
+                                    msg.textContent = c.message;
+                                    div.append(who, msg);
+                                    box.append(div);
+                                });
+                                box.scrollTop = box.scrollHeight;   // jump down to the newest message
+                            })
+                            .catch(() => {});
+                    }
+
+                    document.getElementById('comment-form').addEventListener('submit', e => {
+                        e.preventDefault();
+                        const form = e.target;
+                        const status = document.getElementById('comment-status');
+
+                        fetch(COMMENTS_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',                                  // sends it, without reading Google's reply
+                            body: new URLSearchParams(new FormData(form))
+                        }).then(() => {
+                            form.reset();                       // clears the box
+                            setTimeout(loadComments, 1000);     // shows the new message after a second
+                        }).catch(() => {
+                            status.textContent = 'oops, something went wrong. try again plz :o';
+                        });
+                    });
+
+                    loadComments();
                 </script>
             </div>
 

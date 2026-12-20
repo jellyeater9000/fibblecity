@@ -75,15 +75,6 @@ main {
     font-size: 1.8em;
     text-align: left;
 }
-#right h2 {
-    text-align: center; 
-    padding-bottom: 15px;               /* no space above, a little below */
-    line-height: 1; 
-    font-family: "Lobster", sans-serif;
-    font-weight: normal;
-    font-size: 1.8em;                 /* space between title and line */
-    border-bottom: 2px dotted rgb(255, 144, 183); /* the divider */
-}
 
 #left,
 #right {
@@ -273,6 +264,16 @@ b {
     margin-right: 2px;          /* small gap between icon and word */
 }
 
+.visitors {
+    margin-top: 12px;
+    font-size: 1em;
+}
+
+#visit-count {
+    color: #e0558a;       /* pink, matching your nav links */
+    font-weight: bold;
+}
+
 .stamp-scroll {
     overflow-x: auto;
     overflow-y: hidden;
@@ -295,6 +296,171 @@ b {
     width: auto;
     margin-right: 8px;
     flex-shrink: 0;          /* stops stamps from getting squished */
+}
+
+/* ================= guestbook: one rounded frame ================= */
+.guestbook {
+    --gb-pink: rgb(255, 144, 183);
+    --comment-purple: #c8b2e7;          /* the light purple text */
+    height: 220px;                  /* the fixed height of the whole phone */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    max-width: 400px;
+    margin: 10px auto;
+    background: #ffffff;
+    border: 3px solid var(--gb-pink);
+    border-radius: 26px;
+    overflow: hidden;                   /* clips everything to the rounded corners */
+    text-align: left;
+    color: var(--comment-purple);
+}
+
+/* the little pink tab at the top */
+.guestbook::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 14px;
+    background: var(--gb-pink);
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+}
+
+/* ---------- the messages ---------- */
+#comments {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;                           /* space between the bubbles */
+    max-height: 250px;                  /* about three messages, then it scrolls */
+    padding: 24px 10px 10px;            /* top padding leaves room for the pink tab */
+    overflow-y: auto;
+    background: #fff8dc;                /* the cream background */
+
+    /* a pink scroll bar you can see */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gb-pink) transparent;
+}
+
+#comments::-webkit-scrollbar {
+    width: 10px;
+}
+
+#comments::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#comments::-webkit-scrollbar-thumb {
+    background: var(--gb-pink);
+    border-radius: 10px;
+    border: 2px solid #fff8dc;          /* gives the bar a little breathing room */
+}
+
+#comments:empty::before {
+    content: "no messages yet :3";
+    padding: 8px 12px;
+}
+
+.comment {
+    flex: none;
+    padding: 8px 12px;
+    background: #e0ffff;                /* pale blue bubble */
+    border-radius: 22px;
+    overflow-wrap: anywhere;
+}
+
+.comment strong {
+    display: block;                     /* name on its own line */
+}
+
+.comment p {
+    margin: 2px 0 0;
+}
+
+/* ---------- the writing area ---------- */
+.comment-box {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.comment-box .name-row {
+    padding: 10px 12px 0;
+}
+
+.comment-box .name-row input {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: bold;
+    color: var(--comment-purple);
+    outline: none;
+}
+
+/* the message line and the send arrow, side by side */
+.comment-box .message-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 12px;
+}
+
+.comment-box textarea {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    height: calc(1.25em + 16px);        /* exactly one line */
+    line-height: 1.25;
+    padding: 8px 0 8px 12px;
+    border: none;
+    resize: none;
+    overflow-y: auto;                   /* longer text scrolls inside the one line */
+    scrollbar-width: none;
+    background: transparent;
+    font: inherit;
+    color: var(--comment-purple);
+    outline: none;
+}
+
+.comment-box textarea::-webkit-scrollbar {
+    display: none;
+}
+
+.comment-box ::placeholder {
+    color: var(--comment-purple);
+    opacity: 1;                         /* otherwise the browser fades the placeholder */
+}
+
+/* the send button: a little pink arrow */
+.comment-box button {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    background: var(--gb-pink);
+    clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%);   /* arrow shape */
+    cursor: pointer;
+    opacity: 0.4;                       /* faded until a name and message are typed */
+    transition: opacity 0.2s;
+}
+
+.comment-box:has(input[name="name"]:not(:placeholder-shown)):has(textarea:not(:placeholder-shown)) button {
+    opacity: 1;
+}
+
+/* just decoration: the pink bar along the bottom */
+.comment-box::after {
+    content: "";
+    display: block;
+    height: 18px;
+    margin-top: 4px;
+    background: var(--gb-pink);
 }
 
 
