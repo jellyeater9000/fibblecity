@@ -394,9 +394,7 @@ b.blue {
     overflow-y: auto;
     background: #dce4ff;                /* thebackground */
 
-    /* a pink scroll bar you can see */
-    scrollbar-width: thin;
-    scrollbar-color: var(--gb-pink) transparent;
+    scrollbar-width: none;          /* Firefox */
 }
 
 #comments::-webkit-scrollbar {
