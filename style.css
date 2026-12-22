@@ -9,6 +9,15 @@
 }
 
 * {
+    cursor: url('images/cursor.webp') 0 0, auto !important;
+}
+
+::selection {
+    background: #ffb8d9;     /* the highlight colour */
+    color: #ffffff;          /* the text colour while highlighted */
+}
+
+* {
     box-sizing: border-box;   /* makes padding and borders count inside widths */
 }
 
@@ -526,7 +535,7 @@ b.blue {
 /* pressed in: stays like this for 0.5s after a click (the JS below adds the class) */
 .send-btn.pressed,
 .send-btn:active {
-    border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+    border-color: var(--edge-dark) var(--btn-color) var(--btn-color) var(--edge-dark);
     filter: brightness(0.88);          /* <-- darker when pressed: smaller number = darker */
 }
 
