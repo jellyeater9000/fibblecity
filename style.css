@@ -1,7 +1,8 @@
 :root {
     --padding: 10px;
     --outer-padding: 25px;
-    --sidebar-width: 160px;   /* change this one number to resize both sidebars */
+    --sidebar-width: 160px;   /* width of the left sidebar */
+    --right-width: 160px;     /* width of the right sidebar (the phone lives here) */
     --swirl-height: 100px;   /* the swirls and bow, much bigger */
     --lace-width: 50px;      /* how far the lace sticks out each side */
     --lace-height: 40px;      /* the one number: how tall the ribbon is */
@@ -94,7 +95,7 @@ footer {
     max-width: 900px;
     margin: 0 auto;
     background-color: #FFF9F5;
-    color: #4e342e;
+    color: #816058;
     border-radius: 10px;
     /* top and bottom leave room for the half of the swirls that sits inside */
     padding: calc(var(--swirl-height) / 2 + 10px) var(--outer-padding);
@@ -202,7 +203,7 @@ header::before {
 
 #content {
     display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-width);
+    grid-template-columns: var(--sidebar-width) 1fr var(--right-width);
     gap: var(--padding);          /* the space between the three boxes */
     margin-top: var(--padding);
     margin-bottom: var(--padding);
@@ -214,11 +215,11 @@ main h1 {
     margin-bottom: 5px;
 }
 
-.construction {
-    display: block;
-    margin: 15px auto;       /* centered, with a little space above and below */
-    max-width: 50%;         /* never wider than the box */
-    height: auto;
+.welcome-text {
+    max-width: 90%;
+    margin: 20px auto;
+    line-height: 1.7;          /* a bit of space between lines so the icons don't crowd */
+    font-size: 1em;
 }
 
 .icon {
@@ -237,7 +238,15 @@ main h1 {
 /* This here changes the color of text when bolded you can do this for
    italics (<i></i>) too by replacing b with i!! */
 b {
-    color: gray;
+    color: rgb(220, 119, 155);   /* pink, same as your heading */
+}
+
+b.green {
+    color: rgb(96, 175, 106);     /* green */
+}
+
+b.blue {
+    color: rgb(119, 168, 220);;     /* blue */
 }
 
 /* Navigation links (the icon sits inside the link, before the text) */
@@ -274,6 +283,19 @@ b {
     font-weight: bold;
 }
 
+.pic-stack {
+    display: flex;
+    flex-direction: column;     /* one above the other */
+    gap: 5px;                  /* space between the images */
+    margin-top: 12px;
+}
+
+.pic-stack img {
+    display: block;
+    width: 100%;                /* each one fills the column */
+    height: auto;
+}
+
 .stamp-scroll {
     overflow-x: auto;
     overflow-y: hidden;
@@ -298,47 +320,70 @@ b {
     flex-shrink: 0;          /* stops stamps from getting squished */
 }
 
-/* ================= guestbook: one rounded frame ================= */
-.guestbook {
+/* ================= the phone: chat sits inside the phone picture's screen ================= */
+.phone {
+    --phone-width: 250px;               /* <-- the phone's size, as big as you like */
     --gb-pink: rgb(255, 144, 183);
-    --comment-purple: #c8b2e7;          /* the light purple text */
-    height: 220px;                  /* the fixed height of the whole phone */
-    display: flex;
-    flex-direction: column;
+    --comment-purple: #c8b2e7;
     position: relative;
-    max-width: 400px;
+    width: min(var(--phone-width), 100%);
     margin: 10px auto;
-    background: #ffffff;
-    border: 3px solid var(--gb-pink);
-    border-radius: 26px;
-    overflow: hidden;                   /* clips everything to the rounded corners */
-    text-align: left;
-    color: var(--comment-purple);
+    aspect-ratio: 335 / 608;
+    container-type: inline-size;
 }
 
-/* the little pink tab at the top */
-.guestbook::before {
+/* on wide screens: the phone floats outside the container, on the right */
+@media only screen and (min-width: 1250px) {
+    .phone {
+        position: fixed;                /* stays put while you scroll */
+        z-index: 5;
+        top: 50%;
+        transform: translateY(-50%);
+        left: calc(50% + 550px);        /* just past the container's right edge and lace */
+        margin: 0;
+        /* as big as --phone-width, but never taller than the screen or off its right side */
+        width: min(var(--phone-width), calc(50vw - 530px), calc((100vh - 30px) * 335 / 608));
+    }
+}
+
+/* the phone picture, laid over the top of the chat */
+.phone::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40%;
-    height: 14px;
-    background: var(--gb-pink);
-    border-radius: 0 0 10px 10px;
-    z-index: 2;
+    inset: 0;
+    background: url('images/phone.png') center / 100% 100% no-repeat;
+    pointer-events: none;               /* clicks pass through to the chat underneath */
+    z-index: 3;
+    filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(255, 255, 255, 0.8));
+}
+
+/* the chat: fills the phone's screen opening (a hair bigger, so its edges hide under the frame) */
+.guestbook {
+    position: absolute;
+    left: 16%;
+    top: 25%;
+    width: 67.5%;
+    height: 58.3%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    text-align: left;
+    color: var(--comment-purple);
+    font-size: 7cqw;                  /* everything inside is in em, so this one number scales all the chat text and spacing */
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* ---------- the messages ---------- */
 #comments {
+    flex: 1;                            /* fills all the space above the writing area */
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;                           /* space between the bubbles */
-    max-height: 250px;                  /* about three messages, then it scrolls */
-    padding: 24px 10px 10px;            /* top padding leaves room for the pink tab */
+    gap: 0.6em;                         /* space between the bubbles */
+    padding: 0.8em 0.7em;
     overflow-y: auto;
-    background: #fff8dc;                /* the cream background */
+    background: #dce4ff;                /* thebackground */
 
     /* a pink scroll bar you can see */
     scrollbar-width: thin;
@@ -346,7 +391,7 @@ b {
 }
 
 #comments::-webkit-scrollbar {
-    width: 10px;
+    width: 0.6em;
 }
 
 #comments::-webkit-scrollbar-track {
@@ -355,20 +400,20 @@ b {
 
 #comments::-webkit-scrollbar-thumb {
     background: var(--gb-pink);
-    border-radius: 10px;
-    border: 2px solid #fff8dc;          /* gives the bar a little breathing room */
+    border-radius: 1em;
 }
 
 #comments:empty::before {
-    content: "no messages yet :3";
-    padding: 8px 12px;
+    content: "loading...";
+    padding: 0.5em 0.8em;
 }
 
 .comment {
     flex: none;
-    padding: 8px 12px;
+    padding: 0.55em 0.8em;
     background: #e0ffff;                /* pale blue bubble */
-    border-radius: 22px;
+    border-radius: 1.3em;
+    line-height: 1.25;
     overflow-wrap: anywhere;
 }
 
@@ -377,18 +422,20 @@ b {
 }
 
 .comment p {
-    margin: 2px 0 0;
+    margin: 0.15em 0 0;
 }
 
 /* ---------- the writing area ---------- */
 .comment-box {
+    flex: none;
     display: flex;
     flex-direction: column;
+    padding-bottom: 0.3em;
     background: #ffffff;
 }
 
 .comment-box .name-row {
-    padding: 10px 12px 0;
+    padding: 0.7em 0.8em 0;
 }
 
 .comment-box .name-row input {
@@ -406,23 +453,23 @@ b {
 .comment-box .message-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-right: 12px;
+    gap: 0.5em;
+    padding-right: 0.8em;
 }
 
 .comment-box textarea {
     flex: 1;
     min-width: 0;
     display: block;
-    height: calc(1.25em + 16px);        /* exactly one line */
-    line-height: 1.25;
-    padding: 8px 0 8px 12px;
+    height: calc(1.25em + 1.2em);       /* exactly one line */
+    padding: 0.6em 0 0.6em 0.8em;
     border: none;
     resize: none;
     overflow-y: auto;                   /* longer text scrolls inside the one line */
     scrollbar-width: none;
     background: transparent;
     font: inherit;
+    line-height: 1.25;
     color: var(--comment-purple);
     outline: none;
 }
@@ -436,31 +483,55 @@ b {
     opacity: 1;                         /* otherwise the browser fades the placeholder */
 }
 
-/* the send button: a little pink arrow */
-.comment-box button {
-    flex: none;
-    width: 26px;
-    height: 26px;
+.comment-box textarea:disabled::placeholder {
+    font-size: 0.8em;
+}
+
+/* the send button: sits on the pink strip under the screen */
+.send-btn {
+    --btn-color: #ff9dd3;    /* button colour */
+    --btn-text: #ffffff;                /* text colour */
+    --edge-light: #ffbae0;      /* <-- the bright edge (top and left) */
+    --edge-dark: #d78cc3;       /* <-- the dark edge (bottom and right) */
+
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 91%;
+    transform: translate(-50%, -50%);
+
+    width: 36cqw;                       /* <-- button width */
+    height: 14cqw;                      /* <-- button height */
     padding: 0;
-    border: none;
-    background: var(--gb-pink);
-    clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%);   /* arrow shape */
+    display: flex;                      /* keeps the text centred in the button */
+    align-items: center;
+    justify-content: center;
+
+    border: 1.4cqw solid;
+    border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);   /* top right bottom left */
+    border-radius: 1em;
+    background: var(--btn-color);
+    color: var(--btn-text);
+    font: inherit;
+    font-size: 8cqw;                    /* <-- text size, now separate from the button */
+    font-weight: bold;
+    line-height: 1;
     cursor: pointer;
-    opacity: 0.4;                       /* faded until a name and message are typed */
-    transition: opacity 0.2s;
-}
-
-.comment-box:has(input[name="name"]:not(:placeholder-shown)):has(textarea:not(:placeholder-shown)) button {
     opacity: 1;
+    transition: opacity 0.2s;
+
+    font-family: "Lobster", Times, serif;
 }
 
-/* just decoration: the pink bar along the bottom */
-.comment-box::after {
-    content: "";
-    display: block;
-    height: 18px;
-    margin-top: 4px;
-    background: var(--gb-pink);
+/* pressed in: stays like this for 0.5s after a click (the JS below adds the class) */
+.send-btn.pressed,
+.send-btn:active {
+    border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+    filter: brightness(0.88);          /* <-- darker when pressed: smaller number = darker */
+}
+
+.phone:has(input[name="name"]:not(:placeholder-shown)):has(textarea:not(:placeholder-shown)) .send-btn {
+    opacity: 1;
 }
 
 
@@ -511,5 +582,11 @@ b {
         background-repeat: repeat-y;      /* repeats down the page as you scroll */
         background-attachment: scroll;    /* moves with the page, fixes the glitchy scrolling */
         background-position: top center;
+    }
+
+        .phone {
+        --phone-width: 260px;
+        margin: 10px auto;
+        max-width: 100%;
     }
 }

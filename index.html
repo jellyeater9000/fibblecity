@@ -10,7 +10,7 @@
     <!-- fonts (moved up into the head where they belong) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- Your site's icon (the little picture in the browser tab)!
          Put a small square png in the images folder, then un-comment this line: -->
@@ -24,7 +24,7 @@
 <body>
     <div id="container">
         <header>
-            <img class="header-title" src="images/fibblecity.gif" alt="Fibblecity">
+            <img class="header-title" src="images/fibblecity4.gif" alt="Fibblecity">
             <img class="header-character" src="images/kokomi.png" alt="">
         </header>
 
@@ -56,11 +56,34 @@
                     你好 · 안녕 · こんにちは !
                     <img class="icon" src="images/icons/fishjellyshort.gif" alt="">
                 </h1>
-                <img class="construction" src="images/construction.png" alt="Welcome to Fibblecity, under construction">
+                <p class="welcome-text">
+                    <img class="icon" src="images/icons/bunny42.gif" alt="">
+                    Hello and welcome to <b>Fibblecity</b>
+                    <img class="icon" src="images/icons/693.gif" alt="">
+                    <br><br>
+                    <img class="icon" src="images/icons/366.gif" alt="">
+                    I study <b>Software Engineering</b> <img class="icon" src="images/icons/225.gif" alt=""> 
+                    and this is a little pastime I've been working on over the <b class="green">2026 Christmas shutdown</b> <img class="icon" src="images/icons/christmas8.gif" alt=""> ~ 
+                    <br><br>
+                    <img class="icon" src="images/icons/366.gif" alt="">
+                    It's inspired by projects like <b class="blue">Neocities</b> <img class="icon" src="images/icons/cat76.gif" alt="">
+                    and other <b>personal websites</b> from the <b>2000s</b> <img class="icon" src="images/icons/799.gif" alt="">
+                    <br><br>
+                    <img class="icon" src="images/icons/720.gif" alt="">
+                    I hope you enjoy your stay! ꒰ঌ(˶ˆᗜˆ˵)໒꒱
+                    <img class="icon" src="images/icons/720.gif" alt="">
+                </p>
             </main>
 
             <div id="right">
-                <p class="visitors"><strong>visitors:</strong> <span id="visit-count">...</span></p>
+
+                <div class="pic-stack">
+                    <img src="images/other/magicalchii1.webp" alt="">
+                    <img src="images/other/magicalchii2.webp" alt="">
+                    <img src="images/other/magicalchii3.webp" alt="">
+                </div>
+                <br><br>
+                <p class="visitors"><strong>You are visitor number:</strong> <span id="visit-count">...</span></p>
                 <script>
                     const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwzuw_i7uIdWZ0A3fPVvoixcV6zeeLVctPBCLUJgXcwHBq29YWx2GzoPErQhcW8gFVU/exec';
                     const countEl = document.getElementById('visit-count');
@@ -77,8 +100,9 @@
                         .catch(() => { countEl.textContent = '?'; });
                 </script>
 
-                <!-- guestbook: messages on top, writing box underneath, all in one rounded frame -->
-                <div class="guestbook">
+                <!-- the phone: the chat is its screen, and images/phone.png is laid over the top -->
+                <div class="phone">
+                    <div class="guestbook">
                     <div id="comments"></div>
 
                     <form id="comment-form" class="comment-box">
@@ -86,56 +110,99 @@
                             <input name="name" placeholder="name" maxlength="30">
                         </div>
                         <div class="message-row">
-                            <textarea name="message" placeholder="msg" maxlength="300" required></textarea>
-                            <button type="submit" aria-label="send"></button>
+                            <textarea name="message" placeholder="type here..." maxlength="300" required></textarea>
                         </div>
                         <input name="website" style="display:none" tabindex="-1" autocomplete="off">
                     </form>
+                    </div>
+                    <button type="submit" form="comment-form" class="send-btn">send</button>
                 </div>
                 <p id="comment-status"></p>
 
                 <script>
                     const COMMENTS_URL = 'https://script.google.com/macros/s/AKfycbxNeq7bWN8aDgjGatq7A2hleROhF5oMTK79LhVAhsCaCTFSp1zoZBJ_TyCQDTceupPe2g/exec';
 
-                    function loadComments() {
-                        fetch(COMMENTS_URL)
-                            .then(r => r.json())
-                            .then(list => {
-                                const box = document.getElementById('comments');
-                                box.textContent = '';
-                                [...list].reverse().forEach(c => {   // oldest first, so the newest ends up at the bottom
-                                    const div = document.createElement('div');
-                                    div.className = 'comment';
-                                    const who = document.createElement('strong');
-                                    who.textContent = c.name;   // textContent keeps hostile text from running as code
-                                    const msg = document.createElement('p');
-                                    msg.textContent = c.message;
-                                    div.append(who, msg);
-                                    box.append(div);
-                                });
-                                box.scrollTop = box.scrollHeight;   // jump down to the newest message
-                            })
-                            .catch(() => {});
-                    }
-
-                    document.getElementById('comment-form').addEventListener('submit', e => {
-                        e.preventDefault();
-                        const form = e.target;
-                        const status = document.getElementById('comment-status');
-
-                        fetch(COMMENTS_URL, {
-                            method: 'POST',
-                            mode: 'no-cors',                                  // sends it, without reading Google's reply
-                            body: new URLSearchParams(new FormData(form))
-                        }).then(() => {
-                            form.reset();                       // clears the box
-                            setTimeout(loadComments, 1000);     // shows the new message after a second
-                        }).catch(() => {
-                            status.textContent = 'oops, something went wrong. try again plz :o';
-                        });
+                    const sendBtn = document.querySelector('.send-btn');
+                    sendBtn.addEventListener('click', () => {
+                        sendBtn.classList.add('pressed');
+                        setTimeout(() => sendBtn.classList.remove('pressed'), 1000);   // 1s
                     });
 
-                    loadComments();
+                    function loadComments() {
+                    return fetch(COMMENTS_URL)                     // "return" lets other code wait for it
+                        .then(r => r.json())
+                        .then(list => {
+                            const box = document.getElementById('comments');
+                            box.textContent = '';
+                            [...list].reverse().forEach(c => {     // oldest first, newest at the bottom
+                                const div = document.createElement('div');
+                                div.className = 'comment';
+                                const who = document.createElement('strong');
+                                who.textContent = c.name;
+                                const msg = document.createElement('p');
+                                msg.textContent = c.message;
+                                div.append(who, msg);
+                                box.append(div);
+                            });
+                            box.scrollTop = box.scrollHeight;
+                            return list;
+                        })
+                        .catch(() => []);
+                }
+
+                // remembered name: fills the name box when the page loads
+                const nameField = document.querySelector('input[name="name"]');
+                try { nameField.value = localStorage.getItem('fibblecity-name') || ''; } catch (e) {}
+
+                let sending = false;
+
+                document.getElementById('comment-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    if (sending) return;                           // stops double-sending
+
+                    const form = e.target;
+                    const status = document.getElementById('comment-status');
+                    const msgField = form.querySelector('textarea');
+
+                    const sentName = nameField.value.trim() || 'anonymous';
+                    const sentMsg = msgField.value.trim();
+                    const body = new URLSearchParams(new FormData(form));   // grab it before clearing the box
+
+                    try { localStorage.setItem('fibblecity-name', nameField.value.trim()); } catch (e) {}
+
+                    // show the waiting text where "msg" normally is
+                    sending = true;
+                    status.textContent = '';
+                    msgField.value = '';
+                    msgField.disabled = true;
+                    msgField.placeholder = 'sending message...';
+
+                    function finish() {
+                        sending = false;
+                        msgField.disabled = false;
+                        msgField.placeholder = 'type here...';
+                    }
+
+                    fetch(COMMENTS_URL, { method: 'POST', mode: 'no-cors', body })
+                        .then(() => {
+                            const started = Date.now();
+                            (function check() {                    // keeps checking until the message really shows up
+                                loadComments().then(list => {
+                                    const arrived = list.some(c =>
+                                        c.name.trim() === sentName && c.message.trim() === sentMsg);
+                                    if (arrived || Date.now() - started > 40000) finish();   // gives up after 40s
+                                    else setTimeout(check, 2000);  // check again in 2 seconds
+                                });
+                            })();
+                        })
+                        .catch(() => {
+                            finish();
+                            msgField.value = sentMsg;              // puts their message back so it isn't lost
+                            status.textContent = 'oops, something went wrong. try again plz :o';
+                        });
+                });
+
+                loadComments();
                 </script>
             </div>
 
@@ -144,15 +211,15 @@
         <footer>
             <div class="stamp-scroll">
                 <div class="stamp-track">
-                    <!-- first set -->
-                    <img src="images/stamps/computerislife.webp" alt="">
-                    <img src="images/stamps/toysrus.gif" alt="">
-                    <img src="images/stamps/ocs.gif" alt="">
+                    <img src="images/stamps/psalm27_1.gif" alt="">
+                    <img src="images/stamps/toysrus.gif" alt="">                    
                     <img src="images/stamps/sakura.gif" alt="">
+                    <img src="images/stamps/illit.png" alt="">
                     <img src="images/stamps/sweets.gif" alt="">
                     <img src="images/stamps/mlp.png" alt="">
                     <img src="images/stamps/whatsthepoint.png" alt="">
                     <img src="images/stamps/transformers.gif" alt="">
+                    <img src="images/stamps/ocs.gif" alt="">
                 </div>
             </div>
         </footer>
